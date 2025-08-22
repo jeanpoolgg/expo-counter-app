@@ -9,8 +9,9 @@ export default function App() {
   return (
     <View style={styles.container}>
       <Text style={styles.textHuge}>{count}</Text>
-      <FAB label="+1" position='left'  onLongPress={() => setCount(0)} onPress={() => setCount(count + 1)} />
-      <StatusBar style="auto" /> 
+      <FAB label="+1" position='right' onLongPress={() => setCount(0)} onPress={() => setCount(count + 1)} />
+      <FAB label="Reset" position='left' onPress={() => setCount(0)} />
+      <StatusBar style="auto" />
     </View>
   );
 }
@@ -28,5 +29,5 @@ const styles = StyleSheet.create({
     fontWeight: '100',
   },
 
- 
+
 });
