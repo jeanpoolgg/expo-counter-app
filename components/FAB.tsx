@@ -1,0 +1,50 @@
+import { Text, Pressable, StyleSheet } from 'react-native'
+import React, { useState } from 'react'
+
+
+interface Props {
+    label: string;
+    position?: 'left' | 'right';
+
+    // Methods
+    onPress?: () => void;
+    onLongPress?: () => void;
+}
+
+export default function FAB({
+    label, onPress , onLongPress, position = 'right'
+}: Props) {
+
+    return (
+        <Pressable
+            style={[styles.floatingButton, position === 'right' ? styles.positionRight : styles.positionLeft ]}
+            onPress={onPress}
+            onLongPress={onLongPress}
+        >
+            <Text style={{ color: 'white', fontSize: 20 }} >{label}</Text>
+        </Pressable>
+    )
+}
+
+const styles = StyleSheet.create({
+    floatingButton: {
+        position: 'absolute',
+        bottom: 20,
+        backgroundColor: '#65558F',
+        padding: 20,
+        shadowColor: '#000',
+        borderRadius: 15,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        elevation: 3,
+        shadowRadius: 4,
+    },
+
+    positionRight: {
+        right: 20,
+    },
+
+    positionLeft: {
+        left: 20
+    }
+})
